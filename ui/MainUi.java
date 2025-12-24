@@ -64,24 +64,21 @@ System.out.println("----------------------------------------");
        String cid=s.nextLine();
        try {
             LocalDate date = LocalDate.parse(cid, formatter);
-            System.out.println("Valid Date: " + date);
-
         } catch (DateTimeParseException e) {
             System.out.println("Invalid Date!");
             return;
         }
        System.out.println("enter check-out date(dd-mm-yyyy)");
        String cod=s.nextLine();
-       Room.viewRoom();
         try {
             LocalDate date = LocalDate.parse(cod, formatter);
-            System.out.println("Valid Date: " + date);
-
+            // System.out.println("Valid Date: " + date);
 
         } catch (DateTimeParseException e) {
             System.out.println("Invalid Date!");
             return;
         }
+        Room.displayFreeRooms(cid,cod);
        System.out.println("would u like to reserve room(y/n)");
        char c=s.nextLine().charAt(0);
        if(c=='y'){
